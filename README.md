@@ -11,7 +11,7 @@ The skill is a folder with `SKILL.md` at its root, so any agent that reads the A
 With the [`skills`](https://www.npmjs.com/package/skills) command-line tool:
 
 ```bash
-npx skills add <owner>/e2e-research
+npx skills add omartarek206/e2e-research
 ```
 
 By hand: clone or copy this folder into your agent's skills directory, for example `~/.agents/skills/e2e-research/` (the shared location many agents read), or the directory your agent's docs name.
