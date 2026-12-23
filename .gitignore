@@ -1,0 +1,5 @@
+.DS_Store
+node_modules/
+# research projects hold fetched pages and contact details; keep them out of this repo
+*-workspace/
+projects/

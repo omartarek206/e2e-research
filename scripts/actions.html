@@ -1,0 +1,141 @@
+<title>Action List</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+<style>
+/* Same drafting-sheet tokens as page.html; swap them for the person's design system and keep the structure. */
+:root {
+  --paper: #ffffff; --paper-sunken: #fafafa; --ink: #0a0a0a; --ink-secondary: #3f3f46; --ink-muted: #6b6b74; --ink-faint: #a1a1aa;
+  --accent: #2563eb; --accent-text: #1d4ed8; --accent-tint: rgba(37, 99, 235, 0.08);
+  --line-strong: rgba(10, 10, 10, 0.16); --line: rgba(10, 10, 10, 0.10);
+  --f-display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --f-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono: ui-monospace, "SF Mono", Menlo, monospace; --f-arabic: "Noto Naskh Arabic", "Geeza Pro", serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #0a0a0b; --paper-sunken: #131315; --ink: #f4f4f5; --ink-secondary: #c9c9d1; --ink-muted: #8b8b95; --ink-faint: #5b5b64;
+  --accent: #60a5fa; --accent-text: #93c5fd; --line-strong: rgba(255, 255, 255, 0.22); --line: rgba(255, 255, 255, 0.12); color-scheme: dark } }
+:root[data-theme="dark"] { --paper: #0a0a0b; --paper-sunken: #131315; --ink: #f4f4f5; --ink-secondary: #c9c9d1; --ink-muted: #8b8b95; --ink-faint: #5b5b64;
+  --accent: #60a5fa; --accent-text: #93c5fd; --line-strong: rgba(255, 255, 255, 0.22); --line: rgba(255, 255, 255, 0.12); color-scheme: dark }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink-secondary); font-family: var(--f-body); font-size: 14px; line-height: 1.5; }
+main { max-width: 1100px; margin: 0 auto; padding: 16px max(16px, env(safe-area-inset-right)) 48px max(16px, env(safe-area-inset-left)); display: grid; gap: 18px; }
+a { color: var(--ink); text-decoration-color: var(--line-strong); text-underline-offset: 3px; } a:hover { color: var(--accent-text); }
+.label { font-family: var(--f-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.10em; text-transform: uppercase; color: var(--ink-muted); }
+h1 { font-family: var(--f-display); font-weight: 700; text-transform: uppercase; color: var(--ink); font-size: clamp(28px, 4vw, 44px); line-height: 1; margin: 0; }
+h1 .turn { color: var(--accent-text); }
+.lede { margin: 0; max-width: 70ch; }
+.stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.stats li { background: var(--paper); padding: 12px; display: grid; gap: 4px; }
+.stats b { font-family: var(--f-display); font-size: 30px; line-height: 1; color: var(--ink); }
+.tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.btn { font: 500 12px var(--f-body); letter-spacing: 0.08em; text-transform: uppercase; min-height: 34px; padding: 0 12px; border: 1px solid var(--line-strong); border-radius: 0; background: var(--paper); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.btn:hover { border-color: var(--ink); } .btn[aria-pressed="true"] { background: var(--accent-tint); border-color: var(--ink); }
+.btn:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cards { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.card { background: var(--paper); padding: 14px; display: grid; gap: 10px; min-width: 0; }
+.card.off { opacity: 0.55; }
+.row { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+.rk { font-family: var(--f-mono); color: var(--ink-muted); min-width: 34px; }
+.ttl { font-family: var(--f-display); font-weight: 700; text-transform: uppercase; color: var(--ink); font-size: 16px; line-height: 1.15; }
+.fit { margin-left: auto; font-family: var(--f-display); font-weight: 700; font-size: 18px; color: var(--ink); }
+.sub { color: var(--ink-muted); font-size: 12.5px; }
+.ads a { font-family: var(--f-mono); font-size: 12px; }
+.contact { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.contact code { font-family: var(--f-mono); color: var(--ink); }
+.msg { white-space: pre-wrap; background: var(--paper-sunken); border: 1px solid var(--line); padding: 10px 12px; margin: 0; font-family: var(--f-body); color: var(--ink); overflow-wrap: anywhere; }
+.msg[dir="rtl"], .msg:lang(ar) { font-family: var(--f-arabic); font-size: 15px; line-height: 1.8; }
+.decide { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+select, textarea { font: inherit; font-size: 15px; border: 1px solid var(--line-strong); border-radius: 0; background: var(--paper); color: var(--ink); min-height: 34px; padding: 4px 8px; }
+textarea { width: 100%; min-height: 40px; resize: vertical; }
+.note { font-size: 12.5px; color: var(--ink-muted); }
+</style>
+<main>
+  <span class="label" id="meta"></span>
+  <h1 id="h1"></h1>
+  <p class="lede" id="lede"></p>
+  <ul class="stats" id="stats"></ul>
+  <div class="tools" id="filters" aria-label="Filter by decision"></div>
+  <p class="note" id="store"></p>
+  <div class="tools"><button class="btn" id="export" type="button">Export decisions</button><label class="btn" for="import">Import decisions</label><input type="file" id="import" accept="application/json,.json" hidden></div>
+  <div class="cards" id="cards"></div>
+  <section id="near" hidden><h2 class="label" style="margin:8px 0">Near misses: each misses one hard limit, so it is not on the list above</h2><div class="cards" id="nearcards"></div></section>
+</main>
+<script>
+const DATA = /*DATA*/null;
+const STAGES = ['New', 'Contacted', 'Replied', 'Viewing booked', 'Visited', 'Shortlisted'];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const intl = p => { let d = String(p).replace(/[^\d+]/g, ''); if (d.startsWith('+')) return d.slice(1); if (d.startsWith('00')) return d.slice(2); if (DATA.cc && d.startsWith('0')) return DATA.cc + d.slice(1); return d; };
+const wa = (p, text) => mobile ? `https://wa.me/${intl(p)}?text=${encodeURIComponent(text)}` : `https://web.whatsapp.com/send?phone=${intl(p)}&text=${encodeURIComponent(text)}`;
+const isArabic = s => /[؀-ۿ]/.test(s || '');
+
+// Decisions: where the page is hosted somewhere with a shared store (a database, a hosted page's key-value store), set
+// window.decisionStore = { load(): Promise<object>, save(key, doc): Promise } before this script runs, and every viewer
+// shares one set of decisions. Without it, decisions stay in this browser; Export decisions saves them as decisions.json,
+// which goes in the project folder: outreach.mjs embeds it in the next build, and a refresh reads it.
+const local = { key: 'decisions:' + DATA.title,
+  async load() { try { return JSON.parse(localStorage.getItem(this.key) || '{}'); } catch { return {}; } },
+  async save(k, doc) { try { const all = JSON.parse(localStorage.getItem(this.key) || '{}'); all[k] = doc; localStorage.setItem(this.key, JSON.stringify(all)); } catch {} } };
+const store = window.decisionStore || local;
+let D = {}, FILTER = null;
+const seed = c => { const r = c.units.map(u => u.reply).find(Boolean); const lab = r && (r.label || r.state); const hit = lab && STAGES.find(s => s.toLowerCase() === String(lab).toLowerCase()); return { stage: hit || 'New', unavailable: false, comment: '' }; };
+const doc = c => D[c.key] || seed(c);
+function options(cur) {
+  const i = STAGES.indexOf(cur); const opts = new Set([cur]); if (i > 0) opts.add(STAGES[i - 1]);
+  for (let j = i + 1; j < STAGES.length; j++) if (j < STAGES.length - 1 || i === STAGES.length - 2) opts.add(STAGES[j]);
+  return STAGES.filter(s => opts.has(s));
+}
+async function setDoc(c, patch) { const d = { ...doc(c), ...patch, updatedAt: new Date().toISOString() }; d.history = [...(doc(c).history || []), { ...patch, at: d.updatedAt }]; D[c.key] = d; render(); try { await store.save(c.key, d); } catch (e) { $('store').textContent = 'Could not save: ' + (e && e.message || e); } }
+
+function card(c, i) {
+  const d = doc(c), u0 = c.units[0];
+  const units = c.units.map(u => `<div class="row"><span class="rk">${u.pinned ? 'PIN' : '#' + (u.rank ?? '')}</span><span class="ttl">${u.links[0] ? `<a href="${esc(u.links[0].url)}" target="_blank" rel="noopener">${esc(u.title || u.ids[0])}</a>` : esc(u.title || u.ids[0])}</span><span class="fit">${u.score}</span></div>
+    <div class="sub">${u.facts.map(esc).join(' · ')}${u.lister ? ' · ' + esc(u.lister) : ''}</div>
+    <div class="row ads"><span class="label">Ads</span>${u.links.map((l, j) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.source)}${u.links.filter(x => x.source === l.source).length > 1 ? ' ' + (u.links.filter((x, k) => x.source === l.source && k <= j).length) : ''}</a>`).join(' ')}${u.removedCopies ? `<span class="sub">${u.removedCopies} taken down</span>` : ''}</div>
+    ${u.team && u.team.note ? `<div class="sub">Note: ${esc(u.team.note)}</div>` : ''}${(u.asks || []).length ? `<div class="sub">Not stated, ask: ${u.asks.map(esc).join(', ')}</div>` : ''}`).join('');
+  const phones = c.phones.map(p => `<span class="contact"><code>${esc(p)}</code><a class="btn" href="${esc(wa(p, c.message))}" target="_blank" rel="noopener">WhatsApp</a><button class="btn" data-copy="${esc(p)}">Copy</button></span>`).join('');
+  const emails = c.emails.map(e => `<span class="contact"><code>${esc(e)}</code><a class="btn" href="mailto:${esc(e)}?subject=${encodeURIComponent(c.subject || '')}&body=${encodeURIComponent(c.message)}">Email</a><button class="btn" data-copy="${esc(e)}">Copy</button></span>`).join('');
+  return `<article class="card${d.unavailable ? ' off' : ''}" data-i="${i}">${units}
+    <div class="decide"><span class="label">Decision</span><select data-stage aria-label="Stage">${options(d.stage).map(s => `<option${s === d.stage ? ' selected' : ''}>${esc(s)}</option>`).join('')}</select>
+      <button class="btn" data-unavail aria-pressed="${d.unavailable}">${d.unavailable ? 'Available again' : 'Unavailable'}</button></div>
+    <textarea data-comment aria-label="Comment" placeholder="Comment">${esc(d.comment || '')}</textarea>
+    <div class="contact">${phones || emails ? phones + emails : '<span class="sub">No contact found: use the ad.</span>'}</div>
+    <pre class="msg" dir="${isArabic(c.message) ? 'rtl' : 'auto'}">${esc(c.message)}</pre>
+    <div><button class="btn" data-copy-msg>Copy message</button></div></article>`;
+}
+function render() {
+  const shown = DATA.cards.filter(c => { const d = doc(c); return !FILTER || (FILTER === 'Unavailable' ? d.unavailable : FILTER === 'Has comment' ? (d.comment || '').trim() : d.stage === FILTER && !d.unavailable); });
+  $('cards').innerHTML = shown.map(c => card(c, DATA.cards.indexOf(c))).join('') || '<article class="card">Nothing matches this filter.</article>';
+  const count = s => DATA.cards.filter(c => doc(c).stage === s && !doc(c).unavailable).length;
+  $('stats').innerHTML = [['Contacts', DATA.cards.length], [DATA.unitNoun || 'Rows', DATA.cards.reduce((n, c) => n + c.units.length, 0)], ...STAGES.slice(1).map(s => [s, count(s)]), ['Unavailable', DATA.cards.filter(c => doc(c).unavailable).length]]
+    .map(([l, n], i) => `<li><span class="label">A.0${i + 1} · ${esc(l)}</span><b>${n}</b></li>`).join('');
+  $('filters').innerHTML = ['All', ...STAGES, 'Unavailable', 'Has comment'].map(f => `<button class="btn" data-f="${esc(f)}" aria-pressed="${(FILTER || 'All') === f}">${esc(f)}</button>`).join('');
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.f) { FILTER = t.dataset.f === 'All' ? null : t.dataset.f; render(); return; }
+  const el = t.closest('.card'); const c = el && DATA.cards[+el.dataset.i];
+  const copy = txt => navigator.clipboard && navigator.clipboard.writeText(txt).then(() => { const o = t.textContent; t.textContent = 'Copied'; setTimeout(() => t.textContent = o, 1200); }).catch(() => {});
+  if (t.dataset.copy) copy(t.dataset.copy);
+  else if (t.hasAttribute('data-copy-msg') && c) copy(c.message);
+  else if (t.hasAttribute('data-unavail') && c) setDoc(c, { unavailable: !doc(c).unavailable });
+});
+document.addEventListener('change', e => { const el = e.target.closest('.card'); if (!el) return; const c = DATA.cards[+el.dataset.i];
+  if (e.target.hasAttribute('data-stage')) setDoc(c, { stage: e.target.value });
+  if (e.target.hasAttribute('data-comment')) setDoc(c, { comment: e.target.value }); });
+$('meta').textContent = 'A.01 · Built ' + new Date(DATA.built).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+{ const w = (DATA.title + ' contacts').split(' '); $('h1').innerHTML = esc(w.slice(0, -1).join(' ')) + ' <span class="turn">' + esc(w.slice(-1)[0]) + '</span>'; }
+$('lede').textContent = `${DATA.cards.length} contacts for the top ${DATA.unitNoun || 'rows'} by fit, plus pinned favourites. Rows that share a number or an email are one card with one message. Nothing has been sent.`;
+$('store').textContent = window.decisionStore ? 'Decisions are saved for everyone who can open this page.' : 'Decisions are saved in this browser only. Export them to decisions.json in the project folder so the next build and refresh keep them.';
+// newer copy of each decision wins: the embedded decisions.json, this browser's or the shared store's, an imported file
+const newer = (a, b) => { const out = { ...a }; for (const [k, d] of Object.entries(b || {})) if (d && (!out[k] || String(d.updatedAt || '') > String(out[k].updatedAt || ''))) out[k] = d; return out; };
+$('export').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(D, null, 1)], { type: 'application/json' })); a.download = 'decisions.json'; document.body.appendChild(a); a.click(); a.remove(); });
+$('import').addEventListener('change', async e => { const f = e.target.files && e.target.files[0]; if (!f) return;
+  try { const got = JSON.parse(await f.text()); const before = D; D = newer(D, got); for (const k of Object.keys(D)) if (D[k] !== before[k]) await store.save(k, D[k]); render(); $('store').textContent = 'Imported ' + f.name + '.'; }
+  catch (err) { $('store').textContent = 'Could not import: ' + (err && err.message || err); } e.target.value = ''; });
+D = newer({}, DATA.decisions);
+if ((DATA.nearMisses || []).length) { $('near').hidden = false; $('nearcards').innerHTML = DATA.nearMisses.map(u => `<article class="card"><div class="row"><span class="rk">#${esc(u.rank ?? '')}</span><span class="ttl">${u.links[0] ? `<a href="${esc(u.links[0].url)}" target="_blank" rel="noopener">${esc(u.title || u.ids[0])}</a>` : esc(u.title || u.ids[0])}</span><span class="fit">${u.score}</span></div><div class="sub">${u.facts.map(esc).join(' · ')}</div><div><b>Misses:</b> ${u.misses.map(esc).join('; ')}</div>${u.contact ? `<div class="sub">Contact: ${esc(u.contact)}</div>` : ''}</article>`).join(''); }
+store.load().then(x => { D = newer(D, x); render(); }).catch(() => render());
+render();
+</script>
